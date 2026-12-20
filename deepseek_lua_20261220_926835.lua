@@ -653,3 +653,44 @@ local function close()
     })
     t:Play()
     t.Com
+    local function open()
+    pan.Visible = true
+    pan.Size = UDim2.new(0, 520, 0, 640)
+    pan.Position = UDim2.new(0.5, -260, 0.5, -320)
+end
+local function close()
+    pan.Visible = false
+end
+un.MouseButton1Click:Connect(function()
+    setFly(false)
+    S.nc = false
+    resetNc()
+    if aC then aC:Disconnect() end
+    if eC then eC:Disconnect() end
+    if eG then eG:Destroy() end
+    gui:Destroy()
+end)
+local last = 0
+U.InputBegan:Connect(function(i, gp)
+    if i.KeyCode == Enum.KeyCode.RightShift then
+        local n = tick()
+        if n - last < 0.15 then return end
+        last = n
+        if S.v then
+            S.v = false
+            close()
+        else
+            S.v = true
+            open()
+        end
+        return
+    end
+    if gp then return end
+    if i.KeyCode == Enum.KeyCode.F then
+        setFly(not S.fl)
+    end
+    if i.KeyCode == Enum.KeyCode.N then
+        S.nc = not S.nc
+        if S.nc then applyNc() else resetNc() end
+    end
+end)
